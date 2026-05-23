@@ -209,6 +209,14 @@ public class MysqlXAConnection extends MysqlPooledConnection implements XAConnec
 
     @Override
     public int prepare(Xid xid) throws XAException {
+        String dummyTableName = this.underlyingConnection.getPropertySet().getStringProperty("dummyTable").getValue();
+        if (dummyTableName == null) {
+            throw new RuntimeException("Dummy table name not found");
+        }
+
+        // TODO(concerto): write to dummy table before XA PREPARE to enforce global serializability.
+        //   On failure, throw new XAException("Global serializability might be violated.").
+
         StringBuilder commandBuf = new StringBuilder(MAX_COMMAND_LENGTH);
         commandBuf.append("XA PREPARE ");
         appendXid(commandBuf, xid);
