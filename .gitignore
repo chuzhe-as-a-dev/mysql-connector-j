@@ -18,3 +18,10 @@
 .attach_pid*
 hs_err_pid*.log
 *.sh
+
+# Manually managed dependencies for use of Ant
+/lib
+
+# IDE / local toolchain
+.idea/
+.java-version

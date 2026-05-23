@@ -170,6 +170,9 @@ public class PropertyDefinitions {
     public static final Map<PropertyKey, PropertyDefinition<?>> PROPERTY_KEY_TO_PROPERTY_DEFINITION;
     static {
         PropertyDefinition<?>[] pdefs = new PropertyDefinition<?>[] {
+                new StringPropertyDefinition(PropertyKey.dummyTable, DEFAULT_VALUE_NULL_STRING, RUNTIME_NOT_MODIFIABLE,
+                        Messages.getString("ConnectionProperties.dummyTable"), "8.0.37", CATEGORY_USER_DEFINED, Integer.MIN_VALUE),
+
                 //
                 // CATEGORY_AUTHENTICATION
                 //

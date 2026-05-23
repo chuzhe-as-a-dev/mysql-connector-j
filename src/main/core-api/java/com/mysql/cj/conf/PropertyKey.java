@@ -28,6 +28,9 @@ import java.util.TreeMap;
  */
 public enum PropertyKey {
 
+    // Concerto+ extension
+    dummyTable("dummyTable", true),
+
     /*
      * Properties individually managed after parsing connection string. These property keys are case insensitive.
      */
